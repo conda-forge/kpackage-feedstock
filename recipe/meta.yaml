@@ -1,5 +1,5 @@
 {% set name = "kpackage" %}
-{% set version = "5.76.0" %}
+{% set version = "5.86.0" %}
 {% set major_minor = ".".join(version.split(".")[:2]) %}
 
 package:
@@ -8,7 +8,7 @@ package:
 
 source:
   url: https://download.kde.org/stable/frameworks/{{ major_minor }}/kpackage-{{ version }}.tar.xz
-  sha256: 97791ef08ca18892d6aa6a50fa0a87ae72cad10de9f17e3fb503a370de829772
+  sha256: 2b3ca304ed7397f03aa71d5cfc11a7877e9fe9f8fb72aad26e80ee2f0815a2cf
 
 build:
   number: 0
@@ -19,6 +19,7 @@ build:
 requirements:
   build:
     - {{ compiler('c') }}
+    - {{ stdlib("c") }}
     - {{ compiler('cxx') }}
     - cmake
     - make
